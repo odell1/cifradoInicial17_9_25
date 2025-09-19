@@ -16,6 +16,15 @@ public class App {
 
 
     public static void main(String[] args) throws Exception {
+
+        Persona p1=new Persona("Judas", 33);
+        System.out.println(p1.toString());
+        System.out.println(p1.hashCode());
+
+        Persona p2=new Persona("JudasIscariote", 33);
+        System.out.println(p2.toString());
+        System.out.println(p2.hashCode());
+
         String mensajeOriginal="Vivan los feos. Y ciframos cuando hablamos con parejas guapas";
         System.out.println("Empezando el ejemplo. ");
         System.out.println("Mensaje original: " + mensajeOriginal);

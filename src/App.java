@@ -25,6 +25,9 @@ public class App {
         System.out.println(p2.toString());
         System.out.println(p2.hashCode());
 
+
+        System.out.println(p1.mismoHash(p2));
+
         String mensajeOriginal="Vivan los feos. Y ciframos cuando hablamos con parejas guapas";
         System.out.println("Empezando el ejemplo. ");
         System.out.println("Mensaje original: " + mensajeOriginal);

@@ -11,10 +11,10 @@ public class Persona {
 }
 
 
-   @Override
-public boolean equals(Object obj) {
- 
-}
+
+    public boolean mismoHash(Persona otra) {
+        return this.hashCode() == otra.hashCode();
+    }//mismoHash
 
    @Override
    public int hashCode() {

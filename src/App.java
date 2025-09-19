@@ -3,6 +3,7 @@
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
+import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
@@ -29,9 +30,40 @@ public class App {
         System.out.println("Cifrado Asimétrico con RSA ");
         ejemploCifradoAsimetrico(mensajeOriginal);
         System.out.println();
+
+        //3. Función Hash
+        System.out.println("Función Hash ");
+        ejemploFuncionHash(mensajeOriginal);
+        System.out.println();
+
     }//main
 
-    ////////////////
+
+////////////////
+/// ejemploFuncionHash 
+/// ////////////
+    private static void ejemploFuncionHash(String mensaje) throws Exception  {
+
+        MessageDigest digest=MessageDigest.getInstance("SHA-256");
+        byte[] hash=digest.digest(mensaje.getBytes(StandardCharsets.UTF_8));
+
+        //convertimos en hexadecimal
+        StringBuilder hexString=new StringBuilder();
+        for(byte b:hash){
+            String hex=Integer.toHexString(0xff & b);//Es así porque el mundo me hizo así
+            hexString.append(hex);
+        }//for
+
+        //escupimos el resultado
+        System.out.println("Hash SHA-256 (hex) "+hexString.toString());
+
+        //Comprobamos la integridad
+        byte[] hash2=digest.digest(mensaje.getBytes(StandardCharsets.UTF_8));
+        boolean esIgual=MessageDigest.isEqual(hash, hash2);
+        System.out.println("Verificamos la integridad " + (esIgual ? "Válido" : "Inválido"));
+    }//ejemploFuncionHash
+
+////////////////
 /// ejemploCifradoAsimetrico 
 /// ////////////
 private static void ejemploCifradoAsimetrico(String mensaje) throws Exception {
